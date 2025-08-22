@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artes do Ro</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            color: #333;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('fundo.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.4;
+            z-index: -1;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-bottom: 2px solid #ddd;
+            position: relative;
+        }
+
+        .header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4em;
+            margin: 0;
+            color: #2c3e50;
+        }
+
+        .header .instagram-link {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 0.9em;
+            text-decoration: none;
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        .header .instagram-link:hover {
+            text-decoration: underline;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .easel {
+            position: relative;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .easel img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .easel:hover img {
+            transform: scale(1.05);
+        }
+
+        .enlarged-view {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            z-index: 1000;
+            max-width: 80vw;
+            max-height: 80vh;
+        }
+
+        .enlarged-view img {
+            max-width: 100%;
+            max-height: 100%;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .enlarged-view .close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            color: #fff;
+            font-size: 30px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="https://www.instagram.com/rodesenha" target="_blank" class="instagram-link">@rodesenha</a>
+        <h1>Artes do Ro</h1>
+    </header>
+
+    <main class="gallery">
+        <div class="easel">
+            <img src="arte1.jpg" alt="Arte 1" onclick="showEnlarged('arte1.jpg')">
+        </div>
+        <div class="easel">
+            <img src="arte2.jpg" alt="Arte 2" onclick="showEnlarged('arte2.jpg')">
+        </div>
+        <div class="easel">
+            <img src="arte3.jpg" alt="Arte 3" onclick="showEnlarged('arte3.jpg')">
+        </div>
+        <div class="easel">
+            <img src="arte4.jpg" alt="Arte 4" onclick="showEnlarged('arte4.jpg')">
+        </div>
+        <div class="easel">
+            <img src="arte5.jpg" alt="Arte 5" onclick="showEnlarged('arte5.jpg')">
+        </div>
+        <div class="easel">
+            <img src="arte6.jpg" alt="Arte 6" onclick="showEnlarged('arte6.jpg')">
+        </div>
+        <div class="easel">
+            <img src="arte7.jpg" alt="Arte 7" onclick="showEnlarged('arte7.jpg')">
+        </div>
+        <div class="easel">
+            <img src="arte8.jpg" alt="Arte 8" onclick="showEnlarged('arte8.jpg')">
+        </div>
+        <div class="easel">
+            <img src="arte9.jpg" alt="Arte 9" onclick="showEnlarged('arte9.jpg')">
+        </div>
+        <div class="easel">
+            <img src="arte10.jpg" alt="Arte 10" onclick="showEnlarged('arte10.jpg')">
+        </div>
+        <div class="easel">
+            <img src="arte11.jpg" alt="Arte 11" onclick="showEnlarged('arte11.jpg')">
+        </div>
+        <div class="easel">
+            <img src="arte12.jpg" alt="Arte 12" onclick="showEnlarged('arte12.jpg')">
+        </div>
+        <div class="easel">
+            <img src="arte13.jpg" alt="Arte 13" onclick="showEnlarged('arte13.jpg')">
+        </div>
+        <div class="easel">
+            <img src="arte14.jpg" alt="Arte 14" onclick="showEnlarged('arte14.jpg')">
+        </div>
+        <div class="easel">
+            <img src="arte15.jpg" alt="Arte 15" onclick="showEnlarged('arte15.jpg')">
+        </div>
+        <div class="easel">
+            <img src="arte16.jpg" alt="Arte 16" onclick="showEnlarged('arte16.jpg')">
+        </div>
+        <div class="easel">
+            <img src="arte17.jpg" alt="Arte 17" onclick="showEnlarged('arte17.jpg')">
+        </div>
+        <div class="easel">
+            <img src="arte18.jpg" alt="Arte 18" onclick="showEnlarged('arte18.jpg')">
+        </div>
+        <div class="easel">
+            <img src="arte19.jpg" alt="Arte 19" onclick="showEnlarged('arte19.jpg')">
+        </div>
+        <div class="easel">
+            <img src="arte20.jpg" alt="Arte 20" onclick="showEnlarged('arte20.jpg')">
+        </div>
+        </main>
+
+    <div id="enlarged-view" class="enlarged-view" onclick="hideEnlarged()">
+        <span class="close" onclick="hideEnlarged()">&times;</span>
+        <img id="enlarged-image" src="" alt="Arte Ampliada">
+    </div>
+
+    <script>
+        function showEnlarged(imageSrc) {
+            document.getElementById('enlarged-image').src = imageSrc;
+            document.getElementById('enlarged-view').style.display = 'block';
+        }
+
+        function hideEnlarged() {
+            document.getElementById('enlarged-view').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
